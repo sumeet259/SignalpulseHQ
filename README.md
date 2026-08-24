@@ -49,3 +49,11 @@ internal user). Two tabs:
 npm install
 npx vercel dev
 ```
+
+## Vercel note
+
+If Vercel shows "No production deployments found" after connecting the repo,
+it means the GitHub connection was made after the last push and missed the
+webhook — check **Settings → Git → Production Branch is set to `master`**
+(this repo's default branch), then either push a new commit or use the
+"Create Deployment" button in the Deployments tab to trigger the first build.
