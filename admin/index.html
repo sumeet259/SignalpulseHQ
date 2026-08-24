@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>SignalPulse — Careers Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{ --bg:#000; --panel:#0c0c0c; --line:rgba(255,255,255,0.12); --line-soft:rgba(255,255,255,0.06); --fg:#f5f5f3; --fg-dim:#9a9a94; --fg-faint:#5c5c57; }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--bg);color:var(--fg);font-family:'Manrope',sans-serif;-webkit-font-smoothing:antialiased;}
+  .wrap{max-width:1100px;margin:0 auto;padding:40px 28px 100px;}
+  h1{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:26px;margin:0 0 6px;}
+  .sub{color:var(--fg-faint);font-size:13px;font-family:'IBM Plex Mono',monospace;margin-bottom:32px;}
+  .tabs{display:flex;gap:10px;margin-bottom:24px;}
+  .tab-btn{font-family:'IBM Plex Mono',monospace;font-size:12.5px;padding:9px 16px;border-radius:100px;border:1px solid var(--line);background:transparent;color:var(--fg-dim);cursor:pointer;}
+  .tab-btn.active{background:var(--fg);color:var(--bg);border-color:var(--fg);}
+  .panel{display:none;}
+  .panel.active{display:block;}
+
+  table{width:100%;border-collapse:collapse;font-size:13.5px;}
+  th{text-align:left;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:0.06em;text-transform:uppercase;color:var(--fg-faint);padding:10px 12px;border-bottom:1px solid var(--line);}
+  td{padding:12px;border-bottom:1px solid var(--line-soft);vertical-align:top;}
+  tr:hover td{background:var(--panel);}
+  .answer-cell{max-width:320px;white-space:pre-wrap;color:var(--fg-dim);}
+  .pill{font-family:'IBM Plex Mono',monospace;font-size:10px;text-transform:uppercase;padding:3px 9px;border-radius:100px;border:1px solid var(--line);}
+  .pill.live, .pill.open{color:#7ee8a8;border-color:rgba(126,232,168,0.3);}
+  .pill.closed{color:#e08a7a;border-color:rgba(224,138,122,0.3);}
+  select, input, textarea{
+    background:var(--panel);border:1px solid var(--line);border-radius:8px;color:var(--fg);
+    padding:7px 10px;font-family:'Manrope',sans-serif;font-size:12.5px;
+  }
+  a.cv-link{color:#8fd6ab;text-decoration:underline;}
+  a.cv-link.disabled{color:var(--fg-faint);pointer-events:none;text-decoration:none;}
+  .toolbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;}
+  button.primary{background:var(--fg);color:var(--bg);border:none;border-radius:8px;padding:9px 16px;font-family:'Manrope',sans-serif;font-weight:600;font-size:12.5px;cursor:pointer;}
+
+  #login-screen{max-width:340px;margin:120px auto;text-align:center;}
+  #login-screen input{width:100%;margin:16px 0;padding:12px;font-size:14px;}
+  #login-screen button{width:100%;padding:12px;}
+  .error{color:#e08a7a;font-size:12.5px;margin-top:8px;}
+
+  .new-job-form{display:none;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:20px;}
+  .new-job-form.show{display:block;}
+  .new-job-form label{display:block;font-family:'IBM Plex Mono',monospace;font-size:10.5px;text-transform:uppercase;color:var(--fg-faint);margin:12px 0 6px;}
+  .new-job-form input, .new-job-form textarea{width:100%;}
+  .new-job-form textarea{min-height:60px;}
+</style>
+</head>
+<body>
+
+<div id="login-screen">
+  <h1>SignalPulse Admin</h1>
+  <p class="sub">Careers dashboard</p>
+  <input type="password" id="password-input" placeholder="Admin password">
+  <button class="primary" onclick="login()">Enter</button>
+  <div class="error" id="login-error"></div>
+</div>
+
+<div class="wrap" id="dashboard" style="display:none;">
+  <h1>Careers</h1>
+  <div class="sub">Jobs posted &amp; applications received</div>
+
+  <div class="tabs">
+    <button class="tab-btn active" data-panel="applications">Applications</button>
+    <button class="tab-btn" data-panel="jobs">Jobs</button>
+  </div>
+
+  <div class="panel active" id="panel-applications">
+    <table>
+      <thead>
+        <tr><th>Date</th><th>Role</th><th>Email</th><th>Answer</th><th>CV</th><th>Status</th></tr>
+      </thead>
+      <tbody id="applications-body"></tbody>
+    </table>
+  </div>
+
+  <div class="panel" id="panel-jobs">
+    <div class="toolbar">
+      <div></div>
+      <button class="primary" onclick="toggleNewJobForm()">+ New job</button>
+    </div>
+    <div class="new-job-form" id="new-job-form">
+      <label>Slug (URL-safe, e.g. "growth-intern")</label>
+      <input id="nj-slug">
+      <label>Title</label>
+      <input id="nj-title">
+      <label>Summary</label>
+      <textarea id="nj-summary"></textarea>
+      <label>Qualifier question</label>
+      <textarea id="nj-qualifier"></textarea>
+      <label>Compensation</label>
+      <input id="nj-compensation">
+      <div style="margin-top:14px;"><button class="primary" onclick="createJob()">Create job</button></div>
+    </div>
+    <table>
+      <thead>
+        <tr><th>Title</th><th>Status</th><th>Compensation</th><th>Applications</th><th></th></tr>
+      </thead>
+      <tbody id="jobs-body"></tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+  var ADMIN_PASSWORD_KEY = 'signalpulse_admin_pw';
+
+  function apiHeaders(){
+    return { 'Content-Type': 'application/json', 'x-admin-password': sessionStorage.getItem(ADMIN_PASSWORD_KEY) || '' };
+  }
+
+  function login(){
+    var pw = document.getElementById('password-input').value;
+    sessionStorage.setItem(ADMIN_PASSWORD_KEY, pw);
+    fetch('/api/admin/jobs', { headers: apiHeaders() }).then(function(r){
+      if (!r.ok) { document.getElementById('login-error').textContent = 'Wrong password.'; return; }
+      document.getElementById('login-screen').style.display = 'none';
+      document.getElementById('dashboard').style.display = 'block';
+      loadApplications();
+      loadJobs();
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', function(){
+    if (sessionStorage.getItem(ADMIN_PASSWORD_KEY)) login();
+
+    document.querySelectorAll('.tab-btn').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        document.querySelectorAll('.tab-btn').forEach(function(b){ b.classList.toggle('active', b === btn); });
+        var key = btn.getAttribute('data-panel');
+        document.querySelectorAll('.panel').forEach(function(p){ p.classList.toggle('active', p.id === 'panel-' + key); });
+      });
+    });
+  });
+
+  function esc(s){ return (s || '').toString().replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+
+  function loadApplications(){
+    fetch('/api/admin/applications', { headers: apiHeaders() })
+      .then(function(r){ return r.json(); })
+      .then(function(data){
+        var rows = (data.applications || []).map(function(a){
+          var date = new Date(a.created_at).toLocaleDateString();
+          var role = a.jobs ? a.jobs.title : '(unknown role)';
+          var cv = a.cv_url ? '<a class="cv-link" href="' + a.cv_url + '" target="_blank" rel="noopener">Download</a>' : '<span class="cv-link disabled">expired</span>';
+          return '<tr>' +
+            '<td>' + date + '</td>' +
+            '<td>' + esc(role) + '</td>' +
+            '<td>' + esc(a.email) + '</td>' +
+            '<td class="answer-cell">' + esc(a.qualifier_answer) + '</td>' +
+            '<td>' + cv + '</td>' +
+            '<td><select onchange="updateStatus(\'' + a.id + '\', this.value)">' +
+              ['new','reviewed','rejected','hired'].map(function(s){ return '<option value="' + s + '"' + (s === a.status ? ' selected' : '') + '>' + s + '</option>'; }).join('') +
+            '</select></td>' +
+          '</tr>';
+        });
+        document.getElementById('applications-body').innerHTML = rows.join('') || '<tr><td colspan="6" style="color:var(--fg-faint)">No applications yet.</td></tr>';
+      });
+  }
+
+  function updateStatus(id, status){
+    fetch('/api/admin/applications', { method: 'PATCH', headers: apiHeaders(), body: JSON.stringify({ id: id, status: status }) });
+  }
+
+  function loadJobs(){
+    fetch('/api/admin/jobs', { headers: apiHeaders() })
+      .then(function(r){ return r.json(); })
+      .then(function(data){
+        var rows = (data.jobs || []).map(function(j){
+          return '<tr>' +
+            '<td>' + esc(j.title) + '</td>' +
+            '<td><span class="pill ' + (j.is_open ? 'open' : 'closed') + '">' + (j.is_open ? 'Open' : 'Closed') + '</span></td>' +
+            '<td>' + esc(j.compensation) + '</td>' +
+            '<td>—</td>' +
+            '<td><button class="primary" style="padding:6px 12px;" onclick="toggleJob(\'' + j.id + '\', ' + !j.is_open + ')">' + (j.is_open ? 'Close' : 'Reopen') + '</button></td>' +
+          '</tr>';
+        });
+        document.getElementById('jobs-body').innerHTML = rows.join('') || '<tr><td colspan="5" style="color:var(--fg-faint)">No jobs yet.</td></tr>';
+      });
+  }
+
+  function toggleJob(id, isOpen){
+    fetch('/api/admin/jobs', { method: 'PATCH', headers: apiHeaders(), body: JSON.stringify({ id: id, is_open: isOpen }) })
+      .then(loadJobs);
+  }
+
+  function toggleNewJobForm(){
+    document.getElementById('new-job-form').classList.toggle('show');
+  }
+
+  function createJob(){
+    var body = {
+      slug: document.getElementById('nj-slug').value.trim(),
+      title: document.getElementById('nj-title').value.trim(),
+      summary: document.getElementById('nj-summary').value.trim(),
+      qualifier_prompt: document.getElementById('nj-qualifier').value.trim(),
+      compensation: document.getElementById('nj-compensation').value.trim(),
+    };
+    fetch('/api/admin/jobs', { method: 'POST', headers: apiHeaders(), body: JSON.stringify(body) })
+      .then(function(r){ return r.json(); })
+      .then(function(){ toggleNewJobForm(); loadJobs(); });
+  }
+</script>
+</body>
+</html>

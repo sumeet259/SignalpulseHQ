@@ -1,0 +1,1202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>SignalPulse Technologies — AI-Native Software Systems</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="SignalPulse Technologies builds and operates six production systems: WyberAi (AI app builder), Recon Signal (GTM intelligence engine), Setu (AI employee store), Continuum (email infrastructure and verification), Instastarz (AI-native Instagram commerce), and Sendkar (WhatsApp marketing). Wyoming, USA.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://signalpulsehq.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SignalPulse Technologies">
+<meta property="og:title" content="SignalPulse Technologies — Six AI-native systems, zero noise">
+<meta property="og:description" content="AI app building, GTM intelligence, AI employees, email infrastructure, and Instagram/WhatsApp commerce — six production systems from one company.">
+<meta property="og:url" content="https://signalpulsehq.com/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SignalPulse Technologies — Six AI-native systems, zero noise">
+<meta name="twitter:description" content="AI app building, GTM intelligence, AI employees, email infrastructure, and Instagram/WhatsApp commerce — six production systems from one company.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "SignalPulse Technologies",
+  "legalName": "SignalPulse Technologies LLC",
+  "url": "https://signalpulsehq.com/",
+  "email": "sumeet@signalpulsehq.com",
+  "foundingDate": "2026",
+  "address": { "@type": "PostalAddress", "addressRegion": "Wyoming", "addressCountry": "US" },
+  "founder": {
+    "@type": "Person",
+    "name": "Sumeet Sutar",
+    "jobTitle": "Founder",
+    "description": "Ten years in B2B and security marketing before founding SignalPulse Technologies to build production AI software directly."
+  },
+  "description": "SignalPulse Technologies designs, ships, and operates production software: an AI app builder, a GTM intelligence engine, an AI employee store, email infrastructure and verification, and AI-native commerce platforms for Instagram and WhatsApp sellers.",
+  "makesOffer": [
+    { "@type": "Offer", "itemOffered": { "@type": "SoftwareApplication", "name": "WyberAi", "applicationCategory": "AI App Builder", "url": "https://wyberai.com" } },
+    { "@type": "Offer", "itemOffered": { "@type": "SoftwareApplication", "name": "Recon Signal", "applicationCategory": "GTM Intelligence Engine" } },
+    { "@type": "Offer", "itemOffered": { "@type": "SoftwareApplication", "name": "Setu", "applicationCategory": "AI Employee Store" } },
+    { "@type": "Offer", "itemOffered": { "@type": "SoftwareApplication", "name": "Continuum", "applicationCategory": "Email Infrastructure and Verification" } },
+    { "@type": "Offer", "itemOffered": { "@type": "SoftwareApplication", "name": "Instastarz", "applicationCategory": "Instagram Commerce Platform", "url": "https://instastarz.in" } },
+    { "@type": "Offer", "itemOffered": { "@type": "SoftwareApplication", "name": "Sendkar", "applicationCategory": "WhatsApp Marketing Platform" } }
+  ]
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#000000;
+    --panel:#0c0c0c;
+    --line:rgba(255,255,255,0.12);
+    --line-soft:rgba(255,255,255,0.06);
+    --fg:#f5f5f3;
+    --fg-dim:#9a9a94;
+    --fg-faint:#5c5c57;
+    --glow:#dfe7ec;
+  }
+  *{box-sizing:border-box;}
+  ::selection{background:var(--fg);color:var(--bg);}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;background:var(--bg);color:var(--fg);
+    font-family:'Manrope', ui-sans-serif, system-ui, sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1180px;margin:0 auto;padding:0 32px;}
+  a{color:inherit;}
+  .noise{
+    position:fixed;inset:0;pointer-events:none;z-index:50;opacity:0.035;mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* ---------------- Nav ---------------- */
+  nav{
+    position:sticky;top:0;z-index:20;
+    background:rgba(0,0,0,0.72);backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line-soft);
+  }
+  .nav-inner{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:18px 32px;max-width:1180px;margin:0 auto;
+  }
+  .nav-mark{display:flex;align-items:center;gap:9px;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:16px;letter-spacing:-0.01em;}
+  .nav-logo{display:block;color:var(--fg);flex-shrink:0;transform-origin:center;animation:logoPulse 2.6s ease-in-out infinite;}
+  @keyframes logoPulse{0%,100%{transform:scale(1);opacity:1;}50%{transform:scale(1.14);opacity:0.7;}}
+  @media (prefers-reduced-motion: reduce){ .nav-logo{animation:none;} }
+  .nav-links{display:flex;gap:34px;font-size:13px;color:var(--fg-dim);}
+  .nav-links a{text-decoration:none;}
+  .nav-links a:hover{color:var(--fg);}
+  .nav-cta{
+    font-size:13px;padding:9px 18px;border-radius:100px;
+    border:1px solid var(--line);text-decoration:none;
+    transition:background 0.2s, color 0.2s;
+  }
+  .nav-cta:hover{background:var(--fg);color:var(--bg);}
+  @media (max-width:760px){ .nav-links{display:none;} }
+
+  /* ---------------- Hero ---------------- */
+  .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line-soft);}
+  .hero-bg-video{
+    position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 55%;
+    filter:brightness(0.6) saturate(1.05);
+    transform:scale(1.1);
+    animation:heroZoom 9s cubic-bezier(0.16,1,0.3,1) forwards;
+    background-color:#000;
+  }
+  @keyframes heroZoom{ to{ transform:scale(1.0); } }
+  .hero-canvas{
+    position:absolute;inset:0;z-index:1;width:100%;height:100%;
+    mix-blend-mode:screen;opacity:0.6;pointer-events:none;
+  }
+  .hero-fade{
+    position:absolute;inset:0;
+    background:
+      linear-gradient(180deg, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0.15) 30%, rgba(0,0,0,0.55) 78%, #000 100%),
+      linear-gradient(90deg, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0.15) 46%, rgba(0,0,0,0.1) 100%);
+  }
+  .hero-glow{
+    position:absolute;inset:0;z-index:1;pointer-events:none;
+    background:radial-gradient(520px circle at var(--mx,50%) var(--my,32%), rgba(255,255,255,0.10), transparent 60%);
+    transition:background-position 0.2s ease;
+  }
+  .hero-inner{position:relative;z-index:2;padding:150px 0 110px;}
+  /* Progressive enhancement: content is ALWAYS visible (opacity is never part
+     of this animation) — only position moves. JS opts INTO the slide-up
+     animation by tagging <html> with .js-anim; if JS never runs, or a CSS
+     animation timeline never advances (seen in at least one embedded/headless
+     webview), the content was never hidden in the first place. */
+  .reveal{transform:none;}
+  html.js-anim .reveal{transform:translateY(26px);transition:transform 0.8s cubic-bezier(0.16,1,0.3,1);}
+  html.js-anim .reveal.in{transform:translateY(0);}
+  /* Hero entrance: pure CSS, does not depend on JS at all */
+  html.js-anim .hero .eyebrow.reveal{animation:heroIn 0.8s cubic-bezier(0.16,1,0.3,1) 0.05s both;}
+  html.js-anim .hero .headline.reveal{animation:heroIn 0.8s cubic-bezier(0.16,1,0.3,1) 0.18s both;}
+  html.js-anim .hero .hero-sub.reveal{animation:heroIn 0.8s cubic-bezier(0.16,1,0.3,1) 0.34s both;}
+  html.js-anim .hero .hero-actions.reveal{animation:heroIn 0.8s cubic-bezier(0.16,1,0.3,1) 0.48s both;}
+  @keyframes heroIn{ from{transform:translateY(26px);} to{transform:translateY(0);} }
+  @media (prefers-reduced-motion: reduce){
+    .hero-bg-video{animation:none;transform:scale(1);}
+    html.js-anim .reveal, html.js-anim .hero .reveal{transform:none;animation:none;transition:none;}
+  }
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:0.14em;text-transform:uppercase;
+    color:var(--fg-dim);display:flex;align-items:center;gap:9px;margin-bottom:28px;
+  }
+  .eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--glow);box-shadow:0 0 10px var(--glow);}
+  h1.headline{
+    font-family:'Bricolage Grotesque', sans-serif;
+    font-weight:700;
+    font-size:clamp(46px,7.4vw,104px);
+    line-height:0.96;letter-spacing:-0.03em;
+    margin:0 0 30px;text-wrap:balance;
+    max-width:15ch;
+    text-shadow:0 4px 40px rgba(0,0,0,0.5);
+  }
+  .hero-sub{
+    font-size:18px;line-height:1.6;color:var(--fg-dim);
+    max-width:52ch;margin:0 0 40px;font-weight:400;
+  }
+  .hero-actions{display:flex;gap:14px;flex-wrap:wrap;}
+  .btn{
+    font-size:14px;font-weight:600;padding:14px 26px;border-radius:100px;
+    text-decoration:none;display:inline-flex;align-items:center;gap:8px;
+  }
+  .btn-primary{background:var(--fg);color:var(--bg);}
+  .btn-primary:hover{background:#fff;}
+  .btn-ghost{border:1px solid rgba(255,255,255,0.35);color:var(--fg);backdrop-filter:blur(6px);}
+  .btn-ghost:hover{border-color:var(--fg);background:rgba(255,255,255,0.06);}
+
+  /* ---------------- Marquee ---------------- */
+  .marquee-section{
+    border-bottom:1px solid var(--line-soft);
+    padding:26px 0;overflow:hidden;white-space:nowrap;position:relative;
+  }
+  .marquee-section::before, .marquee-section::after{
+    content:"";position:absolute;top:0;bottom:0;width:120px;z-index:2;pointer-events:none;
+  }
+  .marquee-section::before{left:0;background:linear-gradient(90deg,var(--bg),transparent);}
+  .marquee-section::after{right:0;background:linear-gradient(270deg,var(--bg),transparent);}
+  .marquee-track{
+    display:inline-flex;gap:56px;align-items:center;
+    animation:scroll 26s linear infinite;
+  }
+  .marquee-track span{
+    font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:20px;color:var(--fg-faint);
+    display:inline-flex;align-items:center;gap:56px;letter-spacing:-0.01em;
+  }
+  .marquee-track span b{color:var(--fg-dim);font-weight:600;}
+  @keyframes scroll{ from{transform:translateX(0);} to{transform:translateX(-50%);} }
+  @media (prefers-reduced-motion: reduce){ .marquee-track{animation:none;} }
+
+  /* ---------------- Section heads ---------------- */
+  .sec{padding:100px 0;}
+  .sec-top{
+    display:flex;justify-content:space-between;align-items:flex-end;gap:24px;
+    margin-bottom:56px;flex-wrap:wrap;border-bottom:1px solid var(--line-soft);padding-bottom:26px;
+  }
+  .sec-tag{font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:0.14em;text-transform:uppercase;color:var(--fg-faint);}
+  .sec-title{font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(28px,3.4vw,40px);letter-spacing:-0.02em;margin:8px 0 0;}
+  .sec-note{font-size:14.5px;color:var(--fg-dim);max-width:34ch;text-align:right;}
+  @media (max-width:700px){ .sec-note{text-align:left;} }
+
+  /* ---------------- Case grid ---------------- */
+  .case-grid{display:flex;flex-direction:column;gap:1px;background:var(--line-soft);}
+  .case{
+    background:var(--bg);padding:44px 8px;
+    display:grid;grid-template-columns:88px 1fr auto;gap:30px;align-items:center;
+    transition:background 0.25s ease, transform 0.35s cubic-bezier(0.16,1,0.3,1);
+  }
+  .case:hover{background:var(--panel);transform:translateX(6px);}
+  .case:hover .case-mark{transform:scale(1.06) rotate(-2deg);}
+  .case-mark{
+    width:88px;height:88px;border-radius:16px;background:#fff;
+    display:flex;align-items:center;justify-content:center;flex-shrink:0;
+    box-shadow:0 0 0 1px rgba(255,255,255,0.06);
+    transition:transform 0.35s cubic-bezier(0.34,1.56,0.64,1);
+  }
+  .case-tag{font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:0.1em;text-transform:uppercase;color:var(--fg-faint);margin-bottom:8px;}
+  .case-name{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:30px;letter-spacing:-0.02em;margin:0 0 10px;}
+  .case-desc{font-size:15px;line-height:1.6;color:var(--fg-dim);max-width:50ch;margin:0;}
+  .case-link{
+    font-size:13px;font-weight:600;white-space:nowrap;text-decoration:none;
+    display:flex;align-items:center;gap:6px;color:var(--fg-dim);
+    border:1px solid var(--line);border-radius:100px;padding:10px 18px;
+    transition:all 0.2s ease;
+  }
+  .case-link:hover{color:var(--bg);background:var(--fg);border-color:var(--fg);}
+  .case-link.soon{opacity:0.5;pointer-events:none;}
+  .case-tag-row{display:flex;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap;}
+  .case-tag-row .case-tag{margin-bottom:0;}
+  .status-pill{
+    font-family:'IBM Plex Mono',monospace;font-size:9.5px;letter-spacing:0.08em;text-transform:uppercase;
+    padding:3px 9px;border-radius:100px;display:inline-flex;align-items:center;gap:5px;
+  }
+  .status-pill.live{color:#7ee8a8;border:1px solid rgba(126,232,168,0.3);background:rgba(126,232,168,0.07);}
+  .status-pill.live::before{content:"";width:5px;height:5px;border-radius:50%;background:#7ee8a8;box-shadow:0 0 6px #7ee8a8;}
+  .status-pill.soon{color:#e8c37e;border:1px solid rgba(232,195,126,0.3);background:rgba(232,195,126,0.06);}
+  .status-pill.soon::before{content:"";width:5px;height:5px;border-radius:50%;background:#e8c37e;}
+  @media (max-width:760px){
+    .case{grid-template-columns:56px 1fr;}
+    .case-mark{width:56px;height:56px;border-radius:12px;}
+    .case-link{display:none;}
+  }
+
+  /* ---------------- Capabilities ---------------- */
+  .cap-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line-soft);}
+  .cap{background:var(--bg);padding:38px 32px;}
+  .cap-num{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--fg-faint);margin-bottom:22px;}
+  .cap h3{font-family:'Bricolage Grotesque',sans-serif;font-size:20px;font-weight:600;margin:0 0 12px;letter-spacing:-0.01em;}
+  .cap p{font-size:14px;line-height:1.6;color:var(--fg-dim);margin:0;}
+  @media (max-width:760px){ .cap-grid{grid-template-columns:1fr;} }
+
+  /* ---------------- Commerce banner (full-bleed) ---------------- */
+  .commerce-banner{
+    position:relative;overflow:hidden;
+    width:100vw;margin-left:calc(50% - 50vw);
+    height:280px;
+    border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft);
+  }
+  .commerce-banner .cb-bg{
+    position:absolute;inset:0;background-image:var(--commerce-img);
+    background-size:cover;background-position:center 45%;
+    filter:brightness(0.55) saturate(1.15);
+  }
+  .commerce-banner .cb-fade{
+    position:absolute;inset:0;
+    background:linear-gradient(90deg, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.25) 55%, rgba(0,0,0,0.55) 100%);
+  }
+  .commerce-banner .cb-text{
+    position:relative;z-index:2;height:100%;max-width:1180px;margin:0 auto;padding:0 32px;
+    display:flex;flex-direction:column;justify-content:center;gap:10px;
+  }
+  .commerce-banner .cb-tag{
+    font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:var(--fg-dim);
+  }
+  .commerce-banner h2{
+    font-family:'Bricolage Grotesque',sans-serif;font-weight:700;
+    font-size:clamp(26px,3.6vw,44px);letter-spacing:-0.02em;margin:0;max-width:16ch;text-wrap:balance;
+  }
+  @media (max-width:600px){ .commerce-banner{height:220px;} }
+
+  /* ---------------- Product switcher ---------------- */
+  .switcher{margin-bottom:8px;}
+  .tabs-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px;}
+  .tab-btn{
+    font-family:'IBM Plex Mono',monospace;font-size:12.5px;letter-spacing:0.02em;
+    display:flex;align-items:center;gap:8px;
+    padding:10px 16px;border-radius:100px;border:1px solid var(--line);
+    background:transparent;color:var(--fg-dim);cursor:pointer;
+    transition:all 0.2s ease;
+  }
+  .tab-btn:hover{border-color:rgba(255,255,255,0.3);color:var(--fg);}
+  .tab-btn.active{background:var(--fg);color:var(--bg);border-color:var(--fg);}
+  .tab-dot{width:6px;height:6px;border-radius:50%;background:#7ee8a8;flex-shrink:0;}
+  .tab-btn.active .tab-dot{background:#0a0a0a;}
+  .tab-dot.soon{background:#e8c37e;}
+  .tab-btn.active .tab-dot.soon{background:#0a0a0a;}
+
+  .stage{
+    border:1px solid var(--line);border-radius:20px;background:var(--panel);
+    overflow:hidden;
+  }
+  .stage-panel{display:none;}
+  .stage-panel.active{display:grid;grid-template-columns:1.1fr 1fr;}
+  .stage-info{padding:36px;display:flex;flex-direction:column;justify-content:center;border-right:1px solid var(--line-soft);}
+  .stage-visual{padding:28px;display:flex;align-items:center;justify-content:center;background:radial-gradient(120% 100% at 30% 0%, rgba(255,255,255,0.035), transparent 60%);}
+  @media (max-width:860px){
+    .stage-panel.active{grid-template-columns:1fr;}
+    .stage-info{border-right:none;border-bottom:1px solid var(--line-soft);}
+  }
+
+  /* WyberAi live demo: chat + generating preview */
+  .demo-builder{width:100%;max-width:340px;font-size:12.5px;}
+  .demo-chat-msg{border-radius:12px;padding:10px 14px;margin-bottom:10px;line-height:1.5;}
+  .demo-chat-msg.user{background:rgba(255,255,255,0.07);color:var(--fg);}
+  .demo-chat-msg.ai{background:transparent;color:var(--fg-faint);font-family:'IBM Plex Mono',monospace;font-size:11.5px;}
+  .demo-cursor{display:inline-block;width:6px;height:12px;background:var(--fg);margin-left:2px;vertical-align:-2px;animation:blink 1s step-end infinite;}
+  @keyframes blink{50%{opacity:0;}}
+  .demo-dots::after{content:'';animation:dots 1.2s steps(4,end) infinite;}
+  @keyframes dots{0%{content:'';}25%{content:'.';}50%{content:'..';}75%{content:'...';}}
+  .demo-browser{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#0a0a0a;}
+  .demo-browser-bar{display:flex;gap:5px;padding:9px 10px;border-bottom:1px solid var(--line-soft);}
+  .demo-browser-bar span{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,0.14);}
+  .demo-preview-body{padding:14px;display:flex;flex-direction:column;gap:8px;}
+  .demo-block{height:14px;border-radius:5px;background:rgba(255,255,255,0.08);opacity:0;animation:blockIn 0.5s ease forwards;}
+  .demo-block.h{height:22px;width:60%;background:rgba(255,255,255,0.16);}
+  .demo-block.small{width:40%;}
+  @keyframes blockIn{to{opacity:1;}}
+
+  /* Instastarz phone demo */
+  .demo-phone{width:190px;border:1px solid var(--line);border-radius:26px;background:#0a0a0a;padding:10px;position:relative;}
+  .demo-phone-notch{width:50px;height:5px;border-radius:3px;background:rgba(255,255,255,0.14);margin:0 auto 10px;}
+  .demo-phone-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;}
+  .demo-phone-grid div{aspect-ratio:1;border-radius:4px;background:linear-gradient(135deg, rgba(166,19,74,0.35), rgba(255,255,255,0.06));}
+  .demo-ai-bubble{
+    margin-top:10px;font-family:'IBM Plex Mono',monospace;font-size:9.5px;line-height:1.5;
+    background:rgba(255,255,255,0.08);border-radius:9px;padding:8px 10px;color:var(--fg-dim);
+  }
+
+  /* Blueprint preview (WIP products) */
+  .demo-blueprint{position:relative;width:100%;max-width:320px;display:grid;grid-template-columns:1fr 1fr;gap:10px;overflow:hidden;padding:6px;}
+  .bp-block{
+    border:1px dashed rgba(255,255,255,0.22);border-radius:10px;
+    display:flex;align-items:center;justify-content:center;text-align:center;
+    padding:18px 8px;min-height:60px;
+    font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:0.05em;text-transform:uppercase;
+    color:var(--fg-faint);
+  }
+  .bp-scan{position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.6),transparent);animation:bpscan 3.2s ease-in-out infinite;}
+  @keyframes bpscan{0%{top:0;opacity:0;}10%{opacity:1;}50%{top:100%;opacity:1;}60%{opacity:0;}100%{top:100%;opacity:0;}}
+  @media (prefers-reduced-motion: reduce){
+    .demo-block{animation:none;opacity:1;}
+    .demo-cursor{animation:none;}
+    .bp-scan{animation:none;display:none;}
+  }
+
+  /* ---------------- Founder / story ---------------- */
+  .story{padding:0 0 20px;}
+  .story-grid{
+    display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:flex-start;
+    padding:44px 0;border-top:1px solid var(--line-soft);
+  }
+  .story-mark{
+    width:52px;height:52px;border-radius:50%;background:var(--panel);border:1px solid var(--line);
+    display:flex;align-items:center;justify-content:center;flex-shrink:0;
+    font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:17px;color:var(--fg-dim);
+  }
+  .story p{font-size:15.5px;line-height:1.7;color:var(--fg-dim);max-width:66ch;margin:0 0 12px;}
+  .story p:last-child{margin-bottom:0;}
+  .story p strong{color:var(--fg);font-weight:600;}
+  @media (max-width:600px){ .story-grid{grid-template-columns:1fr;} }
+
+  /* ---------------- Careers ---------------- */
+  .job-grid{display:flex;flex-direction:column;gap:1px;background:var(--line-soft);border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft);}
+  .job-card{background:var(--bg);}
+  .job-card summary{
+    list-style:none;cursor:pointer;padding:26px 8px;
+    display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;
+    transition:background 0.2s ease;
+  }
+  .job-card summary::-webkit-details-marker{display:none;}
+  .job-card summary:hover{background:var(--panel);}
+  .job-head-left{display:flex;flex-direction:column;gap:8px;}
+  .job-title{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:19px;letter-spacing:-0.01em;}
+  .job-tags{display:flex;gap:8px;flex-wrap:wrap;}
+  .job-tag{
+    font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:0.06em;text-transform:uppercase;
+    padding:4px 10px;border-radius:100px;border:1px solid var(--line);color:var(--fg-faint);
+  }
+  .job-toggle{
+    font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--fg-dim);white-space:nowrap;
+    display:flex;align-items:center;gap:8px;
+  }
+  .job-toggle::after{content:'+';font-size:16px;transition:transform 0.25s ease;}
+  .job-card[open] .job-toggle::after{transform:rotate(45deg);}
+  .job-body{padding:0 8px 32px;max-width:70ch;}
+  .job-body p{font-size:14.5px;line-height:1.65;color:var(--fg-dim);margin:0 0 18px;}
+  .job-body h4{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--fg-faint);margin:0 0 10px;}
+  .job-body ul{margin:0 0 18px;padding-left:18px;}
+  .job-body li{font-size:14px;line-height:1.6;color:var(--fg-dim);margin-bottom:6px;}
+  .job-apply{
+    display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;
+    padding:11px 20px;border-radius:100px;background:var(--fg);color:var(--bg);text-decoration:none;
+  }
+  .job-apply:hover{background:#fff;}
+  .job-note{font-size:12.5px;color:var(--fg-faint);font-style:italic;margin-top:16px;}
+
+  .apply-form{border-top:1px solid var(--line-soft);padding-top:22px;margin-top:4px;}
+  .apply-label{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--fg-faint);margin-bottom:12px;}
+  .apply-row{display:flex;gap:10px;margin-bottom:10px;flex-wrap:wrap;}
+  .apply-row input, .apply-form textarea{
+    flex:1;min-width:160px;
+    background:var(--panel);border:1px solid var(--line);border-radius:9px;
+    padding:11px 13px;color:var(--fg);font-family:'Manrope',sans-serif;font-size:13.5px;
+  }
+  .apply-form input::placeholder, .apply-form textarea::placeholder{color:var(--fg-faint);}
+  .apply-form input:focus, .apply-form textarea:focus{outline:none;border-color:rgba(255,255,255,0.35);}
+  .apply-form textarea{width:100%;min-height:78px;resize:vertical;margin-bottom:12px;font-family:'Manrope',sans-serif;}
+  .apply-form input[type="file"].apply-file{padding:9px 13px;font-size:12.5px;color:var(--fg-dim);}
+  .apply-form input[type="file"].apply-file::file-selector-button{
+    background:var(--fg);color:var(--bg);border:none;border-radius:6px;
+    padding:6px 10px;font-family:'Manrope',sans-serif;font-size:12px;font-weight:600;margin-right:10px;cursor:pointer;
+  }
+  .apply-actions{display:flex;align-items:center;gap:16px;flex-wrap:wrap;}
+  .apply-form button.job-apply{border:none;font:inherit;font-family:'Manrope',sans-serif;font-weight:600;font-size:13.5px;cursor:pointer;}
+  .apply-form button.job-apply:disabled{opacity:0.5;cursor:default;}
+  .apply-sent{font-size:12.5px;color:#7ee8a8;}
+  .apply-sent.is-error{color:#e08a7a;}
+
+  /* ---------------- Contact ---------------- */
+  .contact{padding:120px 0 90px;text-align:center;}
+  .contact h2{
+    font-family:'Bricolage Grotesque',sans-serif;font-weight:700;
+    font-size:clamp(32px,5.6vw,58px);letter-spacing:-0.02em;margin:0 0 30px;text-wrap:balance;
+  }
+  .contact-email{
+    font-family:'IBM Plex Mono',monospace;font-size:16px;color:var(--fg-dim);
+    text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:3px;
+  }
+  .contact-email:hover{color:var(--fg);border-color:var(--fg);}
+
+  footer{
+    border-top:1px solid var(--line-soft);padding:28px 0 60px;
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;
+    font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:var(--fg-faint);
+  }
+
+  /* ---------------- Scroll reveal (sections/rows) ---------------- */
+  html.js-anim .sec-top.reveal, html.js-anim .cap.reveal, html.js-anim .case.reveal, html.js-anim .switcher.reveal{
+    transform:translateY(22px);
+    transition:transform 0.7s cubic-bezier(0.16,1,0.3,1);
+  }
+  html.js-anim .sec-top.reveal.in, html.js-anim .cap.reveal.in, html.js-anim .case.reveal.in, html.js-anim .switcher.reveal.in{transform:translateY(0);}
+  .case.reveal:hover{transform:translateX(6px);}
+  @media (prefers-reduced-motion: reduce){
+    html.js-anim .sec-top.reveal, html.js-anim .cap.reveal, html.js-anim .case.reveal, html.js-anim .switcher.reveal{transform:none;transition:none;}
+  }
+</style>
+</head>
+<body>
+
+<script>document.documentElement.classList.add('js-anim');</script>
+<div class="noise"></div>
+
+<nav>
+  <div class="nav-inner">
+    <div class="nav-mark">
+      <svg class="nav-logo" viewBox="0 0 2048 2048" width="19" height="19" fill="currentColor" aria-hidden="true"><path d="M 1249.83 548.982 C 1250.06 549.448 1250.29 549.915 1250.51 550.381 C 1232.57 604.641 1202.83 685.344 1184.37 737.143 L 1099.51 980.205 C 1087.36 1015.15 1074.11 1050.3 1062.39 1085.23 C 1067.53 1080.21 1073.28 1074.03 1078 1068.6 C 1118.84 1021.64 1170.7 980.797 1233.47 969.698 C 1254.25 966.023 1275 966.744 1296.05 966.724 L 1360.73 966.549 L 1625.55 966.769 L 1835.5 966.211 L 1903.86 965.787 C 1935.24 965.602 1964.37 960.821 1986.31 987.865 C 1996.13 999.957 2000.6 1015.53 1998.68 1030.99 C 1995.92 1053.55 1979.76 1072.69 1957.96 1078.3 C 1940.1 1082.89 1915.84 1081.36 1897.17 1081.35 L 1824.32 1081.33 L 1421.93 1081.52 C 1378.44 1081.58 1334.94 1081.95 1291.45 1082.64 C 1224.47 1083.56 1231.89 1075.11 1183.2 1122.77 L 1132.9 1171.76 C 1055.32 1246.75 978.531 1322.56 902.536 1399.15 L 832.831 1469.29 C 824.538 1477.61 807.325 1495.98 799.227 1502.24 C 802.789 1489.73 810.963 1468.73 815.522 1455.94 L 850.081 1359.27 L 928.084 1135.68 C 947.657 1079.05 968.918 1018.96 985.656 961.414 C 980.251 968.073 974.631 974.555 968.806 980.85 C 917.31 1036.44 860.546 1080.08 781.541 1082.69 C 763.633 1083.28 745.545 1082.55 727.622 1082.39 L 620.207 1081.31 L 366.728 1081.14 C 307.442 1081.03 248.157 1081.28 188.874 1081.89 L 135.533 1082.14 C 109.218 1082.24 86.4713 1085.16 65.8287 1065.17 C 55.0431 1054.55 48.9235 1040.08 48.8185 1024.94 C 48.3151 1000.63 63.4738 978.745 86.4083 970.668 C 102.182 965.166 136.646 966.764 154.586 966.749 L 218.795 966.69 L 616.777 966.568 L 734.063 966.475 C 754.449 966.456 774.964 967.166 795.279 965.643 C 834.297 962.716 852.991 938.763 878.783 913.795 L 961.529 832.673 C 1058.11 738.597 1154.21 644.033 1249.83 548.982 z"/></svg>
+      SIGNALPULSE
+    </div>
+    <div class="nav-links">
+      <a href="#work">Products</a>
+      <a href="#capabilities">Capabilities</a>
+      <a href="#careers">Careers</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <a class="nav-cta" href="#contact">Get in touch</a>
+  </div>
+</nav>
+
+<section class="hero" id="hero-section">
+  <video class="hero-bg-video" id="hero-video" autoplay muted loop playsinline poster="data:image/jpeg;base64,__HERO_IMG_B64__">
+    <source src="data:video/mp4;base64,__HERO_VIDEO_B64__" type="video/mp4">
+  </video>
+  <canvas class="hero-canvas" id="hero-canvas"></canvas>
+  <div class="hero-fade"></div>
+  <div class="hero-glow" id="hero-glow"></div>
+  <div class="wrap hero-inner">
+    <div class="eyebrow reveal">SignalPulse Technologies · Est. 2026</div>
+    <h1 class="headline reveal">Six systems.<br>Zero noise.</h1>
+    <p class="hero-sub reveal">SignalPulse designs, ships, and operates production software — from AI infrastructure and outbound intelligence to commerce platforms running live storefronts today.</p>
+    <div class="hero-actions reveal">
+      <a class="btn btn-primary" href="#work">See the products →</a>
+      <a class="btn btn-ghost" href="#contact">Get in touch</a>
+    </div>
+  </div>
+</section>
+
+<div class="marquee-section">
+  <div class="marquee-track">
+    <span><b>WyberAi</b> ◦ <b>Recon Signal</b> ◦ <b>Setu</b> ◦ <b>Continuum</b> ◦ <b>Instastarz</b> ◦ <b>Sendkar</b> ◦</span>
+    <span><b>WyberAi</b> ◦ <b>Recon Signal</b> ◦ <b>Setu</b> ◦ <b>Continuum</b> ◦ <b>Instastarz</b> ◦ <b>Sendkar</b> ◦</span>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <section class="sec" id="work">
+    <div class="sec-top reveal">
+      <div>
+        <div class="sec-tag">Product &amp; growth systems</div>
+        <h2 class="sec-title">Infrastructure for teams building software.</h2>
+      </div>
+      <p class="sec-note">Development, outreach, agents, and deliverability — the layer underneath a modern GTM and product stack.</p>
+    </div>
+
+    <div class="switcher">
+      <div class="tabs-row">
+        <button class="tab-btn active" data-tab="wyberai"><span class="tab-dot"></span>WyberAi</button>
+        <button class="tab-btn" data-tab="recon"><span class="tab-dot soon"></span>Recon Signal</button>
+        <button class="tab-btn" data-tab="setu"><span class="tab-dot soon"></span>Setu</button>
+        <button class="tab-btn" data-tab="continuum"><span class="tab-dot soon"></span>Continuum</button>
+      </div>
+      <div class="stage">
+        <div class="stage-panel active" data-panel="wyberai">
+          <div class="stage-info">
+            <div class="case-tag-row"><div class="case-tag">AI App Builder</div><span class="status-pill live">Live</span></div>
+            <h3 class="case-name">WyberAi</h3>
+            <p class="case-desc">Turn any idea into a production-ready full-stack app with live preview and one-click deploy.</p>
+            <a class="case-link" href="https://wyberai.com" target="_blank" rel="noopener">Visit site ↗</a>
+          </div>
+          <div class="stage-visual">
+            <div class="demo-builder">
+              <div class="demo-chat-msg user"><span class="demo-typed" data-text="A landing page for my coffee roastery, with a newsletter signup"></span><span class="demo-cursor"></span></div>
+              <div class="demo-chat-msg ai">Generating your app<span class="demo-dots"></span></div>
+              <div class="demo-browser">
+                <div class="demo-browser-bar"><span></span><span></span><span></span></div>
+                <div class="demo-preview-body">
+                  <div class="demo-block h" style="animation-delay:.9s"></div>
+                  <div class="demo-block" style="animation-delay:1.15s"></div>
+                  <div class="demo-block" style="animation-delay:1.4s"></div>
+                  <div class="demo-block small" style="animation-delay:1.65s"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="stage-panel" data-panel="recon">
+          <div class="stage-info">
+            <div class="case-tag-row"><div class="case-tag">GTM Intelligence Engine</div><span class="status-pill soon">Launching soon</span></div>
+            <h3 class="case-name">Recon Signal</h3>
+            <p class="case-desc">Turns company and buyer signals into a live, always-on go-to-market engine — know who's in-market before they raise a hand.</p>
+            <a class="case-link soon" href="#">Launching soon</a>
+          </div>
+          <div class="stage-visual">
+            <div class="demo-blueprint">
+              <div class="bp-scan"></div>
+              <div class="bp-block">Signal Feed</div>
+              <div class="bp-block">Buyer Intent Score</div>
+              <div class="bp-block">Approval Queue</div>
+              <div class="bp-block">Outbound Trigger</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="stage-panel" data-panel="setu">
+          <div class="stage-info">
+            <div class="case-tag-row"><div class="case-tag">AI Employee Store</div><span class="status-pill soon">Launching soon</span></div>
+            <h3 class="case-name">Setu</h3>
+            <p class="case-desc">A store of AI employees — specialized agents built to work like superhuman teammates across every function of your business.</p>
+            <a class="case-link soon" href="#">Launching soon</a>
+          </div>
+          <div class="stage-visual">
+            <div class="demo-blueprint">
+              <div class="bp-scan"></div>
+              <div class="bp-block">Employee Roster</div>
+              <div class="bp-block">Task Queue</div>
+              <div class="bp-block">Agent Console</div>
+              <div class="bp-block">Performance</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="stage-panel" data-panel="continuum">
+          <div class="stage-info">
+            <div class="case-tag-row"><div class="case-tag">Email Infrastructure &amp; Verification</div><span class="status-pill soon">Launching soon</span></div>
+            <h3 class="case-name">Continuum</h3>
+            <p class="case-desc">Verify, send, and monitor — the full email layer behind outbound and product, so deliverability stops being guesswork.</p>
+            <a class="case-link soon" href="#">Launching soon</a>
+          </div>
+          <div class="stage-visual">
+            <div class="demo-blueprint">
+              <div class="bp-scan"></div>
+              <div class="bp-block">Verification Queue</div>
+              <div class="bp-block">Send Pipeline</div>
+              <div class="bp-block">Deliverability Monitor</div>
+              <div class="bp-block">Domain Health</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="commerce-banner">
+    <div class="cb-bg"></div>
+    <div class="cb-fade"></div>
+    <div class="cb-text">
+      <div class="cb-tag">Storefronts</div>
+      <h2>Instagram and WhatsApp are already the storefront.</h2>
+    </div>
+  </div>
+
+  <section class="sec" id="commerce" style="padding-top:70px;">
+    <div class="sec-top reveal">
+      <div>
+        <div class="sec-tag">Commerce platforms</div>
+        <h2 class="sec-title">Storefronts for sellers who never had one.</h2>
+      </div>
+      <p class="sec-note">These turn a page or a phone number into checkout, catalog, and revenue tracking.</p>
+    </div>
+
+    <div class="switcher">
+      <div class="tabs-row">
+        <button class="tab-btn active" data-tab="instastarz"><span class="tab-dot"></span>Instastarz</button>
+        <button class="tab-btn" data-tab="sendkar"><span class="tab-dot soon"></span>Sendkar</button>
+      </div>
+      <div class="stage">
+        <div class="stage-panel active" data-panel="instastarz">
+          <div class="stage-info">
+            <div class="case-tag-row"><div class="case-tag">Instagram Commerce</div><span class="status-pill live">Live</span></div>
+            <h3 class="case-name">Instastarz</h3>
+            <p class="case-desc">Turns an Instagram page into a full ecommerce store — AI try-on, an AI shopping assistant, real dashboards, and your own branded mobile app.</p>
+            <a class="case-link" href="https://instastarz.in" target="_blank" rel="noopener">Visit site ↗</a>
+          </div>
+          <div class="stage-visual">
+            <div class="demo-phone">
+              <div class="demo-phone-notch"></div>
+              <div class="demo-phone-grid">
+                <div></div><div></div><div></div>
+                <div></div><div></div><div></div>
+              </div>
+              <div class="demo-ai-bubble">"What should I wear to a wedding?" → 3 matches from your catalog</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="stage-panel" data-panel="sendkar">
+          <div class="stage-info">
+            <div class="case-tag-row"><div class="case-tag">WhatsApp Marketing</div><span class="status-pill soon">Launching soon</span></div>
+            <h3 class="case-name">Sendkar</h3>
+            <p class="case-desc">Built to lead WhatsApp marketing — campaigns, automation, and revenue attribution on Meta's real Cloud API, in one platform.</p>
+            <a class="case-link soon" href="#">Launching soon</a>
+          </div>
+          <div class="stage-visual">
+            <div class="demo-blueprint">
+              <div class="bp-scan"></div>
+              <div class="bp-block">Campaign Builder</div>
+              <div class="bp-block">Shared Inbox</div>
+              <div class="bp-block">Broadcast Status</div>
+              <div class="bp-block">Revenue Attribution</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="capabilities">
+    <div class="sec-top reveal">
+      <div>
+        <div class="sec-tag">Capabilities</div>
+        <h2 class="sec-title">What SignalPulse builds.</h2>
+      </div>
+    </div>
+    <div class="cap-grid">
+      <div class="cap reveal">
+        <div class="cap-num">01</div>
+        <h3>AI-native product engineering</h3>
+        <p>Full-stack applications and a store of AI employees — specialized agents designed to ship and work in weeks, not quarters.</p>
+      </div>
+      <div class="cap reveal">
+        <div class="cap-num">02</div>
+        <h3>GTM &amp; email infrastructure</h3>
+        <p>Buyer signals, verification, and sending — the intelligence and deliverability layer that turns raw data into pipeline.</p>
+      </div>
+      <div class="cap reveal">
+        <div class="cap-num">03</div>
+        <h3>Commerce for the next 100M sellers</h3>
+        <p>Storefront, checkout, and messaging infrastructure for sellers who run their business from a phone.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="story" id="story">
+    <div class="story-grid">
+      <div class="story-mark">SS</div>
+      <div>
+        <p><strong>Founded in 2026 by Sumeet Sutar</strong>, who spent a decade in B2B and security marketing — including work with enterprise technology and cybersecurity vendors — before shifting from selling software to building it directly.</p>
+        <p>That background shows up in the products: go-to-market infrastructure built like it came from someone who used to run outbound, and security treated as a first-class requirement rather than an afterthought.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="careers">
+    <div class="sec-top reveal">
+      <div>
+        <div class="sec-tag">Careers</div>
+        <h2 class="sec-title">Come build the next system.</h2>
+      </div>
+      <p class="sec-note">Six open roles across the products above — remote, real work, starting now.</p>
+    </div>
+
+    <p style="font-size:14px;line-height:1.6;color:var(--fg-dim);max-width:64ch;margin:-10px 0 34px;">
+      <strong style="color:var(--fg);">How we hire:</strong> no five-round gauntlet designed to drain you out. Show us real work — the qualifier described in each role — and if it's good, we get on a call once before deciding.
+    </p>
+
+    <div class="job-grid">
+
+      <details class="job-card">
+        <summary>
+          <div class="job-head-left">
+            <div class="job-title">AI Product Intern — WyberAi</div>
+            <div class="job-tags"><span class="job-tag">Remote</span><span class="job-tag">Internship · 3 months</span></div>
+          </div>
+          <div class="job-toggle">View role</div>
+        </summary>
+        <div class="job-body">
+          <p>Help make WyberAi's AI app generation faster, more reliable, and better at understanding what people actually want to build.</p>
+          <h4>What you'll do</h4>
+          <ul>
+            <li>Write and evaluate prompts that drive full-stack app generation</li>
+            <li>Build test suites that catch broken or ugly generated apps before users see them</li>
+            <li>Analyze failure patterns across real generations and propose fixes</li>
+          </ul>
+          <h4>What we're looking for</h4>
+          <ul>
+            <li>Comfortable with TypeScript/JavaScript and reading Next.js/React code</li>
+            <li>Hands-on experience with LLM APIs (OpenAI, Anthropic, or similar) — coursework or side projects count</li>
+            <li>Fast and self-directed — you'll rarely get a fully detailed spec</li>
+          </ul>
+          <p class="job-note" style="margin:-6px 0 16px;">Compensation: paid stipend — figure to be confirmed before this goes live.</p>
+          <form class="apply-form" data-job-slug="ai-product-intern-wyberai">
+            <div class="apply-label">Apply</div>
+            <div class="apply-row">
+              <input type="email" name="email" placeholder="Your email" required>
+              <input type="file" name="cv" class="apply-file" accept=".pdf,.doc,.docx" required>
+            </div>
+            <textarea name="answer" placeholder="Link a prompt or LLM-generated output you're proud of — or paste one below" required></textarea>
+            <div class="apply-actions">
+              <button type="submit" class="job-apply">Send application →</button>
+              <span class="apply-sent"></span>
+            </div>
+          </form>
+        </div>
+      </details>
+
+      <details class="job-card">
+        <summary>
+          <div class="job-head-left">
+            <div class="job-title">AI Agent Intern — Setu</div>
+            <div class="job-tags"><span class="job-tag">Remote</span><span class="job-tag">Internship · 3 months</span></div>
+          </div>
+          <div class="job-toggle">View role</div>
+        </summary>
+        <div class="job-body">
+          <p>Build and stress-test the AI employees that make up Setu's roster — agents meant to work like real teammates, not chatbots.</p>
+          <h4>What you'll do</h4>
+          <ul>
+            <li>Design and implement task-specific AI agents (research, scheduling, outreach, and similar)</li>
+            <li>Build evaluation harnesses that measure whether an agent actually completed its job</li>
+            <li>Debug agent failures — tool-calling errors, hallucinated actions, dropped context</li>
+          </ul>
+          <h4>What we're looking for</h4>
+          <ul>
+            <li>Python experience, ideally with an agent framework or your own harness</li>
+            <li>Understanding of tool-use / function-calling patterns in LLMs</li>
+            <li>Genuine curiosity about where agents break in practice, not just in demos</li>
+          </ul>
+          <p class="job-note" style="margin:-6px 0 16px;">Compensation: paid stipend — figure to be confirmed before this goes live.</p>
+          <form class="apply-form" data-job-slug="ai-agent-intern-setu">
+            <div class="apply-label">Apply</div>
+            <div class="apply-row">
+              <input type="email" name="email" placeholder="Your email" required>
+              <input type="file" name="cv" class="apply-file" accept=".pdf,.doc,.docx" required>
+            </div>
+            <textarea name="answer" placeholder="Describe an AI agent you've built, or one you'd build for Setu, in 2-3 sentences" required></textarea>
+            <div class="apply-actions">
+              <button type="submit" class="job-apply">Send application →</button>
+              <span class="apply-sent"></span>
+            </div>
+          </form>
+        </div>
+      </details>
+
+      <details class="job-card">
+        <summary>
+          <div class="job-head-left">
+            <div class="job-title">AI Growth Intern — Recon Signal &amp; Continuum</div>
+            <div class="job-tags"><span class="job-tag">Remote</span><span class="job-tag">Internship · 3 months</span></div>
+          </div>
+          <div class="job-toggle">View role</div>
+        </summary>
+        <div class="job-body">
+          <p>Work on the intelligence layer — turning buyer signals into pipeline, and keeping email infrastructure honest.</p>
+          <h4>What you'll do</h4>
+          <ul>
+            <li>Build and tune scoring models for buyer-intent signals</li>
+            <li>Prototype email verification heuristics and deliverability checks</li>
+            <li>Turn messy data — firmographic, behavioral, engagement — into usable signals</li>
+          </ul>
+          <h4>What we're looking for</h4>
+          <ul>
+            <li>Comfortable with Python and basic data work (pandas, SQL)</li>
+            <li>Interest in GTM/sales-tech, even without direct experience</li>
+            <li>Able to ship a rough version fast and iterate, rather than wait for a perfect dataset</li>
+          </ul>
+          <p class="job-note" style="margin:-6px 0 16px;">Compensation: paid stipend — figure to be confirmed before this goes live.</p>
+          <form class="apply-form" data-job-slug="ai-growth-intern-recon-continuum">
+            <div class="apply-label">Apply</div>
+            <div class="apply-row">
+              <input type="email" name="email" placeholder="Your email" required>
+              <input type="file" name="cv" class="apply-file" accept=".pdf,.doc,.docx" required>
+            </div>
+            <textarea name="answer" placeholder="Name one signal (a real data point) you'd use to tell a company is about to buy something" required></textarea>
+            <div class="apply-actions">
+              <button type="submit" class="job-apply">Send application →</button>
+              <span class="apply-sent"></span>
+            </div>
+          </form>
+        </div>
+      </details>
+
+      <details class="job-card">
+        <summary>
+          <div class="job-head-left">
+            <div class="job-title">SDR — Instastarz</div>
+            <div class="job-tags"><span class="job-tag">Remote · India</span><span class="job-tag">Contract</span></div>
+          </div>
+          <div class="job-toggle">View role</div>
+        </summary>
+        <div class="job-body">
+          <p>Sell Instastarz to Instagram sellers who are still running their business through DMs and comments.</p>
+          <h4>What you'll do</h4>
+          <ul>
+            <li>Outbound outreach (DM, WhatsApp, email) to Instagram-based sellers and boutiques</li>
+            <li>Book and sometimes run product demos</li>
+            <li>Feed real seller objections back into product and messaging</li>
+          </ul>
+          <h4>What we're looking for</h4>
+          <ul>
+            <li>Fluent in English and Hindi, plus at least one of Kannada, Tamil, Telugu, or Marathi</li>
+            <li>Comfortable with high-volume outbound — DMs, cold WhatsApp, cold calls</li>
+            <li>Bonus: you've actually run or helped run an Instagram shop or page</li>
+          </ul>
+          <p class="job-note" style="margin:-6px 0 16px;">Compensation: base + commission — figures to be confirmed before this goes live.</p>
+          <form class="apply-form" data-job-slug="sdr-instastarz">
+            <div class="apply-label">Apply</div>
+            <div class="apply-row">
+              <input type="email" name="email" placeholder="Your email" required>
+              <input type="file" name="cv" class="apply-file" accept=".pdf,.doc,.docx" required>
+            </div>
+            <textarea name="answer" placeholder="Pitch Instastarz in 2 sentences, like you're DMing an Instagram boutique owner right now" required></textarea>
+            <div class="apply-actions">
+              <button type="submit" class="job-apply">Send application →</button>
+              <span class="apply-sent"></span>
+            </div>
+          </form>
+        </div>
+      </details>
+
+      <details class="job-card">
+        <summary>
+          <div class="job-head-left">
+            <div class="job-title">SDR — Sendkar</div>
+            <div class="job-tags"><span class="job-tag">Remote · India</span><span class="job-tag">Contract</span></div>
+          </div>
+          <div class="job-toggle">View role</div>
+        </summary>
+        <div class="job-body">
+          <p>Sell Sendkar to D2C brands and sellers currently running WhatsApp campaigns manually or on a clunky existing tool.</p>
+          <h4>What you'll do</h4>
+          <ul>
+            <li>Outbound to D2C brands, agencies, and sellers already spending on WhatsApp marketing</li>
+            <li>Run discovery calls, understand their current stack, position Sendkar's edge on attribution and pricing</li>
+            <li>Manage a clean pipeline — no excuses for messy CRM data</li>
+          </ul>
+          <h4>What we're looking for</h4>
+          <ul>
+            <li>Prior SDR / inside-sales experience, ideally B2B SaaS or D2C-facing</li>
+            <li>Comfortable talking to founders and marketing managers, not just gatekeepers</li>
+            <li>Fluent in English and Hindi, plus at least one of Kannada, Tamil, Telugu, or Marathi</li>
+          </ul>
+          <p class="job-note" style="margin:-6px 0 16px;">Compensation: base + commission — figures to be confirmed before this goes live.</p>
+          <form class="apply-form" data-job-slug="sdr-sendkar">
+            <div class="apply-label">Apply</div>
+            <div class="apply-row">
+              <input type="email" name="email" placeholder="Your email" required>
+              <input type="file" name="cv" class="apply-file" accept=".pdf,.doc,.docx" required>
+            </div>
+            <textarea name="answer" placeholder="Pitch Sendkar in 2 sentences, like you're messaging a D2C founder's WhatsApp right now" required></textarea>
+            <div class="apply-actions">
+              <button type="submit" class="job-apply">Send application →</button>
+              <span class="apply-sent"></span>
+            </div>
+          </form>
+        </div>
+      </details>
+
+      <details class="job-card">
+        <summary>
+          <div class="job-head-left">
+            <div class="job-title">Content Creator — Reels</div>
+            <div class="job-tags"><span class="job-tag">Remote</span><span class="job-tag">Contract</span><span class="job-tag">Paid per reel</span></div>
+          </div>
+          <div class="job-toggle">View role</div>
+        </summary>
+        <div class="job-body">
+          <p>Make reels for any SignalPulse product — WyberAi, Instastarz, Sendkar, whichever you can make genuinely watchable — and get paid per reel that ships.</p>
+          <h4>What you'll do</h4>
+          <ul>
+            <li>Pitch, shoot, and edit short-form video (Reels/Shorts) for one or more of our six products</li>
+            <li>Turn real product features into content people actually watch, not corporate demo footage</li>
+            <li>Ship consistently — this is paid per reel, not a monthly retainer</li>
+          </ul>
+          <h4>What we're looking for</h4>
+          <ul>
+            <li>A portfolio of reels you've actually made — finished work, not proposals</li>
+            <li>Comfortable working without a shot-by-shot brief</li>
+            <li>Your own setup is fine — phone plus CapCut counts, doesn't need to be fancy</li>
+          </ul>
+          <h4>How this hire works</h4>
+          <ul>
+            <li>No multi-round process. Make one reel for any SignalPulse product as your qualifier</li>
+            <li>If it's good, we get on a call once — then we talk terms</li>
+          </ul>
+          <p class="job-note" style="margin:-6px 0 16px;">Compensation: paid per reel (rate confirmed on application), no retainer required.</p>
+          <form class="apply-form" data-job-slug="content-creator-reels">
+            <div class="apply-label">Apply</div>
+            <div class="apply-row">
+              <input type="email" name="email" placeholder="Your email" required>
+              <input type="file" name="cv" class="apply-file" accept=".pdf,.doc,.docx" required>
+            </div>
+            <textarea name="answer" placeholder="Which product is this reel for, and what's the one thing you want viewers to feel?" required></textarea>
+            <div class="apply-actions">
+              <button type="submit" class="job-apply">Send application →</button>
+              <span class="apply-sent"></span>
+            </div>
+          </form>
+        </div>
+      </details>
+
+    </div>
+    <p class="job-note">Don't see a fit but want to work on this anyway? Email us — sumeet@signalpulsehq.com</p>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="sec-tag" style="margin-bottom:22px;">Contact</div>
+    <h2>Building something?<br>Talk to us.</h2>
+    <a class="contact-email" href="mailto:sumeet@signalpulsehq.com">sumeet@signalpulsehq.com</a>
+  </section>
+
+  <footer>
+    <span>© 2026 SignalPulse Technologies LLC · Wyoming, USA</span>
+    <span>Products in production: 06</span>
+  </footer>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script>
+  // Public config — the anon key is meant to be exposed client-side; Supabase
+  // RLS policies (see supabase-schema.sql) are what actually restrict access.
+  var SUPABASE_URL = "YOUR_SUPABASE_URL";
+  var SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";
+</script>
+<script>
+(function(){
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var heroSection = document.getElementById('hero-section');
+  var mouseX = null, mouseY = null;
+
+  // Cursor-reactive hero glow (desktop/pointer only) — isolated so a failure here can't block anything else
+  try {
+    var glow = document.getElementById('hero-glow');
+    var pointerFine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    if (heroSection && glow && pointerFine) {
+      heroSection.addEventListener('mousemove', function(e){
+        var r = heroSection.getBoundingClientRect();
+        mouseX = e.clientX - r.left; mouseY = e.clientY - r.top;
+        glow.style.setProperty('--mx', (mouseX / r.width * 100) + '%');
+        glow.style.setProperty('--my', (mouseY / r.height * 100) + '%');
+      });
+      heroSection.addEventListener('mouseleave', function(){ mouseX = null; mouseY = null; });
+    }
+  } catch (e) {}
+
+  // Hero video: decode the embedded base64 into a real Blob URL (data: URIs on
+  // <source> are unreliable for video across embedded/restricted webviews —
+  // Blob URLs are properly seekable and universally supported), then play it.
+  try {
+    var heroVideo = document.getElementById('hero-video');
+    var videoSourceEl = heroVideo ? heroVideo.querySelector('source') : null;
+    if (heroVideo && reduceMotion) {
+      heroVideo.removeAttribute('autoplay');
+      heroVideo.pause();
+    } else if (heroVideo && videoSourceEl) {
+      var dataUrl = videoSourceEl.getAttribute('src') || '';
+      var m = /^data:([^;]+);base64,(.*)$/.exec(dataUrl);
+      if (m) {
+        var mime = m[1], b64 = m[2];
+        var byteChars = atob(b64);
+        var bytes = new Uint8Array(byteChars.length);
+        for (var i = 0; i < byteChars.length; i++) bytes[i] = byteChars.charCodeAt(i);
+        var blobUrl = URL.createObjectURL(new Blob([bytes], { type: mime }));
+        videoSourceEl.setAttribute('src', blobUrl);
+        heroVideo.load();
+      }
+      var tryPlay = function(){ if (heroVideo.paused) heroVideo.play().catch(function(){}); };
+      tryPlay();
+      ['load','pointerdown','touchstart','scroll','keydown'].forEach(function(evt){
+        window.addEventListener(evt, tryPlay, { once: true, passive: true });
+      });
+    }
+  } catch (e) {}
+
+  // Live signal-pulse canvas overlay — isolated so a Canvas2D failure can't block anything else
+  try {
+  var canvas = document.getElementById('hero-canvas');
+  if (canvas && heroSection) {
+    var ctx = canvas.getContext('2d');
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var w = 0, h = 0, t0 = null;
+
+    function size(){
+      var r = heroSection.getBoundingClientRect();
+      w = r.width; h = r.height;
+      canvas.width = w * dpr; canvas.height = h * dpr;
+      canvas.style.width = w + 'px'; canvas.style.height = h + 'px';
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    size();
+    window.addEventListener('resize', size);
+
+    function drawWave(baseY, amp, freq, phase, alpha, dotColor){
+      ctx.beginPath();
+      var step = 6;
+      for (var x = 0; x <= w; x += step) {
+        var bump = 0;
+        if (mouseX !== null) {
+          var d = x - mouseX;
+          bump = Math.exp(-(d * d) / (2 * 140 * 140)) * 34;
+        }
+        var y = baseY + Math.sin(x * freq + phase) * amp - bump;
+        if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.strokeStyle = 'rgba(255,255,255,' + alpha + ')';
+      ctx.lineWidth = 1.4;
+      ctx.stroke();
+    }
+
+    function frame(ts){
+      if (t0 === null) t0 = ts;
+      var t = (ts - t0) / 1000;
+      ctx.clearRect(0, 0, w, h);
+      var baseY = h * 0.72;
+      drawWave(baseY, 10, 0.012, t * 1.3, 0.5);
+      drawWave(baseY + 14, 6, 0.02, t * -0.9 + 2, 0.25);
+      drawWave(baseY - 16, 4, 0.03, t * 1.7 + 4, 0.15);
+
+      // traveling pulse dot
+      var px = (t * 140) % (w + 200) - 100;
+      var py = baseY + Math.sin(px * 0.012 + t * 1.3) * 10;
+      var grad = ctx.createRadialGradient(px, py, 0, px, py, 14);
+      grad.addColorStop(0, 'rgba(255,255,255,0.9)');
+      grad.addColorStop(1, 'rgba(255,255,255,0)');
+      ctx.fillStyle = grad;
+      ctx.beginPath(); ctx.arc(px, py, 14, 0, Math.PI * 2); ctx.fill();
+
+      if (!reduceMotion) requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+  } catch (e) {}
+
+  // Scroll reveal for sections/rows/cards — isolated + defensively defaults to visible
+  try {
+    var targets = document.querySelectorAll('.sec-top.reveal, .cap.reveal, .case.reveal, .switcher.reveal');
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function(entries){
+        entries.forEach(function(entry, i){
+          if (entry.isIntersecting) {
+            var el = entry.target;
+            setTimeout(function(){ el.classList.add('in'); }, (i % 4) * 60);
+            io.unobserve(el);
+          }
+        });
+      }, { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
+      targets.forEach(function(el){ io.observe(el); });
+    } else {
+      targets.forEach(function(el){ el.classList.add('in'); });
+    }
+  } catch (e) {
+    document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
+  }
+
+  // Product switchers (tabs) — isolated; markup already shows the first tab/panel
+  // by default via the "active" class in HTML, so this only adds interactivity.
+  try {
+    function typePanel(panel){
+      var typed = panel.querySelector('.demo-typed');
+      if (!typed || typed.dataset.done) return;
+      typed.dataset.done = '1';
+      var text = typed.getAttribute('data-text') || '';
+      if (reduceMotion) { typed.textContent = text; return; }
+      var i = 0;
+      (function step(){
+        typed.textContent = text.slice(0, i);
+        i++;
+        if (i <= text.length) setTimeout(step, 26);
+      })();
+    }
+    document.querySelectorAll('.switcher').forEach(function(switcher){
+      var tabs = switcher.querySelectorAll('.tab-btn');
+      var panels = switcher.querySelectorAll('.stage-panel');
+      tabs.forEach(function(tab){
+        tab.addEventListener('click', function(){
+          var key = tab.getAttribute('data-tab');
+          tabs.forEach(function(t){ t.classList.toggle('active', t === tab); });
+          panels.forEach(function(p){ p.classList.toggle('active', p.getAttribute('data-panel') === key); });
+          var activePanel = switcher.querySelector('.stage-panel.active');
+          if (activePanel) typePanel(activePanel);
+        });
+      });
+      var initial = switcher.querySelector('.stage-panel.active');
+      if (initial) typePanel(initial);
+    });
+  } catch (e) {}
+
+  // Job application forms — upload CV to Supabase Storage, then record the
+  // application via the /api/apply serverless function. Isolated in its own
+  // try/catch so a Supabase load failure can't affect anything else on the page.
+  try {
+    var supa = (window.supabase && SUPABASE_URL && SUPABASE_ANON_KEY && SUPABASE_URL.indexOf('YOUR_') !== 0)
+      ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+      : null;
+
+    document.querySelectorAll('.apply-form').forEach(function(form){
+      form.addEventListener('submit', function(ev){
+        ev.preventDefault();
+        var sentLabel = form.querySelector('.apply-sent');
+        var button = form.querySelector('button[type="submit"]');
+        var setMsg = function(text, isError){
+          if (!sentLabel) return;
+          sentLabel.textContent = text;
+          sentLabel.classList.toggle('is-error', !!isError);
+        };
+
+        if (!supa) { setMsg('Application system is not configured yet — email sumeet@signalpulsehq.com directly.', true); return; }
+
+        var jobSlug = form.getAttribute('data-job-slug');
+        var email = form.querySelector('[name="email"]').value.trim();
+        var answer = form.querySelector('[name="answer"]').value.trim();
+        var fileInput = form.querySelector('[name="cv"]');
+        var file = fileInput.files[0];
+        if (!file) { setMsg('Please attach your CV.', true); return; }
+
+        button.disabled = true;
+        setMsg('Uploading…');
+
+        var cvPath = jobSlug + '/' + Date.now() + '-' + file.name.replace(/[^a-zA-Z0-9._-]/g, '_');
+
+        supa.storage.from('cvs').upload(cvPath, file)
+          .then(function(uploadResult){
+            if (uploadResult.error) throw uploadResult.error;
+            return fetch('/api/apply', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ email: email, job_slug: jobSlug, qualifier_answer: answer, cv_path: cvPath }),
+            });
+          })
+          .then(function(response){ return response.json().then(function(json){ return { ok: response.ok, json: json }; }); })
+          .then(function(result){
+            if (!result.ok) throw new Error((result.json && result.json.error) || 'Something went wrong');
+            setMsg('Application sent. We\'ll be in touch.');
+            form.reset();
+          })
+          .catch(function(err){
+            setMsg('Could not send application: ' + (err && err.message ? err.message : 'unknown error'), true);
+          })
+          .finally(function(){ button.disabled = false; });
+      });
+    });
+  } catch (e) {}
+})();
+</script>
+
+</body>
+</html>
