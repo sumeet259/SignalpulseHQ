@@ -23,13 +23,32 @@ create table if not exists applications (
   cv_path text not null,          -- storage path in the 'cvs' bucket
   qualifier_answer text not null, -- free-text answer, or a link (e.g. reel URL)
   status text not null default 'new', -- new | reviewed | rejected | hired
-  created_at timestamptz not null default now()
+  created_at timestamptz not null default now(),
+  constraint applications_email_format check (email ~* '^[^@\s]+@[^@\s]+\.[^@\s]+$')
 );
 
--- Storage bucket for CV uploads (private — never public)
-insert into storage.buckets (id, name, public)
-values ('cvs', 'cvs', false)
-on conflict (id) do nothing;
+-- One application per email per role — re-submitting silently spams the
+-- dashboard otherwise. /api/apply checks this and returns a friendly
+-- "already applied" message rather than a raw constraint-violation error.
+create unique index if not exists applications_one_per_email_per_job
+  on applications (job_id, lower(email));
+
+create index if not exists applications_job_id_idx on applications (job_id);
+create index if not exists applications_created_at_idx on applications (created_at desc);
+
+-- Storage bucket for CV uploads (private — never public).
+-- file_size_limit and allowed_mime_types are enforced by Supabase Storage
+-- itself, not just by the client-side checks in index.html — a bypass of
+-- the browser JS still can't upload a 500MB file or an .exe.
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values (
+  'cvs', 'cvs', false,
+  8388608, -- 8MB, matches the client-side check in index.html
+  array['application/pdf', 'application/msword', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document']
+)
+on conflict (id) do update set
+  file_size_limit = excluded.file_size_limit,
+  allowed_mime_types = excluded.allowed_mime_types;
 
 -- Applicants upload their own CV directly from the browser (anon key), but
 -- can never list or read back other people's files — only the service-role

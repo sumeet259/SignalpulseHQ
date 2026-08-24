@@ -1,13 +1,14 @@
 const { createClient } = require('@supabase/supabase-js');
+const { requireEnv, withErrorHandling } = require('./_supabase');
 
 // Public endpoint — anon key only, RLS restricts this to is_open = true jobs.
-module.exports = async function handler(req, res) {
+async function handler(req, res) {
   if (req.method !== 'GET') {
     res.status(405).json({ error: 'Method not allowed' });
     return;
   }
 
-  const supabase = createClient(process.env.SUPABASE_URL, process.env.SUPABASE_ANON_KEY);
+  const supabase = createClient(requireEnv('SUPABASE_URL'), requireEnv('SUPABASE_ANON_KEY'));
 
   const { data, error } = await supabase
     .from('jobs')
@@ -21,4 +22,6 @@ module.exports = async function handler(req, res) {
   }
 
   res.status(200).json({ jobs: data });
-};
+}
+
+module.exports = withErrorHandling(handler);

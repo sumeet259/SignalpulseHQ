@@ -973,8 +973,8 @@
 <script>
   // Public config — the anon key is meant to be exposed client-side; Supabase
   // RLS policies (see supabase-schema.sql) are what actually restrict access.
-  var SUPABASE_URL = "YOUR_SUPABASE_URL";
-  var SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";
+  var SUPABASE_URL = "https://eexjwuhppclhmpimkmpi.supabase.co";
+  var SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVleGp3dWhwcGNsaG1waW1rbXBpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODc1NjEwODAsImV4cCI6MjEwMzEzNzA4MH0.Qhp3sn-yhsruGJI7C_TvDAkqi6D8HStJ1RrWyw01mQ8";
 </script>
 <script>
 (function(){
@@ -1166,12 +1166,21 @@
         var answer = form.querySelector('[name="answer"]').value.trim();
         var fileInput = form.querySelector('[name="cv"]');
         var file = fileInput.files[0];
+
+        if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { setMsg('Please enter a valid email address.', true); return; }
+        if (!answer) { setMsg('Please answer the question above.', true); return; }
         if (!file) { setMsg('Please attach your CV.', true); return; }
+
+        var MAX_CV_BYTES = 8 * 1024 * 1024; // 8MB
+        if (file.size > MAX_CV_BYTES) { setMsg('CV is too large — please keep it under 8MB.', true); return; }
+        var okExt = /\.(pdf|doc|docx)$/i.test(file.name);
+        if (!okExt) { setMsg('CV must be a PDF or Word document (.pdf, .doc, .docx).', true); return; }
 
         button.disabled = true;
         setMsg('Uploading…');
 
-        var cvPath = jobSlug + '/' + Date.now() + '-' + file.name.replace(/[^a-zA-Z0-9._-]/g, '_');
+        var uniqueSuffix = Date.now() + '-' + Math.random().toString(36).slice(2, 8);
+        var cvPath = jobSlug + '/' + uniqueSuffix + '-' + file.name.replace(/[^a-zA-Z0-9._-]/g, '_');
 
         supa.storage.from('cvs').upload(cvPath, file)
           .then(function(uploadResult){
